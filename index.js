@@ -13,27 +13,17 @@ dotenv.config();
 
 const app = express();
 
-const allowedOrigins = [
-  "http://localhost:5173",
-  "https://serenity-frontend-one.vercel.app", // Your Vercel URL
-  "https://theserenityplace.org", // Your actual domain
-];
-
 app.use(
   cors({
-    origin: function (origin, callback) {
-      // Allow requests with no origin (like mobile apps or curl requests)
-      if (!origin) return callback(null, true);
-
-      if (allowedOrigins.indexOf(origin) === -1) {
-        // If you want to allow all in development, you can remove this check
-        const msg =
-          "The CORS policy for this site does not allow access from the specified Origin.";
-        return callback(new Error(msg), false);
-      }
-      return callback(null, true);
-    },
+    origin: [
+      "http://localhost:3000",
+      "https://serenity-frontend-git-main-bkoimetts-projects.vercel.app",
+      "https://serenity-frontend-git-main-bkoimetts-projects.vercel.app",
+      "https://*.vercel.app",
+    ],
     credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "x-auth-token"],
   })
 );
 
