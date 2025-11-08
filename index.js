@@ -16,9 +16,9 @@ const app = express();
 app.use(
   cors({
     origin: [
-      "http://localhost:3000",
+      "http://localhost:5173",
       "https://serenity-frontend-git-main-bkoimetts-projects.vercel.app",
-      "https://serenity-frontend-git-main-bkoimetts-projects.vercel.app",
+      "https://serenity-frontend-one.vercel.app/",
       "https://*.vercel.app",
     ],
     credentials: true,
