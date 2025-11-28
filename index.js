@@ -17,6 +17,8 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
+      "https://theserenityplace.org",
+      "https://www.theserenityplace.org",
       "https://serenity-frontend-git-main-bkoimetts-projects.vercel.app",
       "https://serenity-frontend-one.vercel.app/",
       "https://*.vercel.app",
