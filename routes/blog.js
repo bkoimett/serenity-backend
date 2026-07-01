@@ -1,6 +1,7 @@
 // server/routes/blog.js
 import express from "express";
 import { body, validationResult } from "express-validator";
+import mongoose from "mongoose";
 import Blog from "../models/Blog.js";
 import { auth, adminAuth, staffAuth } from "../middleware/auth.js";
 
@@ -62,7 +63,16 @@ router.get("/admin", staffAuth, async (req, res) => {
 // @access  Public for published posts, Private for drafts
 router.get("/:id", async (req, res) => {
   try {
-    const blog = await Blog.findById(req.params.id).populate("author", "name");
+    let blog;
+    const isValidId = mongoose.Types.ObjectId.isValid(req.params.id);
+
+    if (isValidId) {
+      blog = await Blog.findById(req.params.id).populate("author", "name");
+    }
+
+    if (!blog) {
+      blog = await Blog.findOne({ slug: req.params.id }).populate("author", "name");
+    }
 
     if (!blog) {
       return res.status(404).json({ message: "Blog post not found" });
